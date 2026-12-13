@@ -25,6 +25,13 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      # Building the hook environments takes longer than running the hooks.
+      - name: Cache the pre-commit hook environments
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-python${{ matrix.python-version }}-${{ hashFiles('.pre-commit-config.yaml') }}
+
       # The rulepack job runs rulepack on this repo once; its hooks are for commits.
       - name: Run pre-commit on all files
         env:
